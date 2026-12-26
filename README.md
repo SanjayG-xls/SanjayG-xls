@@ -1,61 +1,111 @@
-﻿<picture><img src="assets/engineering-banner.svg" alt="Sanjay G. | Embedded systems, PCB design and FPGA development" width="1200"></picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/Sanjay-Workbench-Banner.png">
+  <img src="assets/workbench/workbench-hero.svg" alt="Sanjay G. · Embedded systems, PCB design, electronics and FPGA development" width="938">
+</picture>
 
-## About
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/icons/icon-0.png"><img align="left" src="assets/workbench/icons/icon-0.svg" alt="Smiling microcontroller" width="81"></picture>
 
-I’m an electronics engineering student at Chennai Institute of Technology. My work is moving toward embedded firmware, PCB development, and FPGA design. My VLSI training still informs how I approach digital logic and verification.
+**Hey, I’m Sanjay.** I study electronics at Chennai Institute of Technology. I design boards in KiCad, write firmware in C and explore digital hardware with Verilog.
 
-## Engineering domains
+<br clear="both">
 
-| Primary focus | Supporting areas |
-|---|---|
-| Embedded systems and firmware development | Robotics and industrial automation |
-| PCB design and hardware development | Computer vision and edge AI |
-| FPGA and digital hardware design | VLSI and semiconductor design |
-| Electronics and circuit engineering | |
+<a id="boards-on-my-bench"></a>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/headings/heading-0.png">
+  <img src="assets/workbench/headings/heading-0.svg" alt="Boards on my bench" width="938">
+</picture>
 
-## Featured hardware projects
+[![QUADLINK · Four-layer USB 2.0 hub, USB2514B, 81.23 × 46.02 mm](assets/workbench/QUADLINK-plate.png)](https://github.com/SanjayG-xls/QuadLink---USB-HUB-High-Speed-480Mb-S-Custom-PCB-Design)
 
-| Project | What’s available |
-|---|---|
-| [QuadLink QL-04](https://github.com/SanjayG-xls/QuadLink---USB-HUB-High-Speed-480Mb-S-Custom-PCB-Design) | Four-layer USB 2.0 hub design with three USB-A ports, one USB-C port, and individual TPS2553 port switching. KiCad sources and manufacturing exports are published. Bench validation is pending. |
-| [STM32F4VE development board](https://github.com/SanjayG-xls/STM32F4VE-PCB-Design) | Four-layer STM32F407VET6 PCB design with GPIO expansion, micro-USB, microSD, and RTC backup. The reviewed revision has open electrical and fabrication findings. |
-| [STM32F4VE voice transformation](https://github.com/SanjayG-xls/4-Mode-Embedded-Voice-Transformation-System-Using-STM32F4VE) | Bare-metal C audio processing project with four voice transformation modes. [Firmware signal flow](assets/stm32-voice-firmware.svg) |
+I routed five USB links on this board and added test pads for probing the power rails and USB-C controller. Bench testing is next.
 
-## Interactive PCB showcase
+[GitHub ↗](https://github.com/SanjayG-xls/QuadLink---USB-HUB-High-Speed-480Mb-S-Custom-PCB-Design) · [PCBWay ↗](https://www.pcbway.com/project/shareproject/QUADLINK_Four_Port_USB_2_0_Hub_with_Per_Port_Power_Control_9476e6d2.html)
 
-| QuadLink QL-04 | STM32F4VE |
-|:--:|:--:|
-| [![Open the interactive QuadLink 3D model](assets/quadlink-render.webp)](https://sanjayg-xls.github.io/SanjayG-xls/?board=quadlink) | [![Open the interactive STM32F4VE 3D model](assets/stm32-render.webp)](https://sanjayg-xls.github.io/SanjayG-xls/?board=stm32) |
-| 81.23 × 46.02 mm · Four copper layers · USB2514B | 82.50 × 92.00 mm · Four copper layers · STM32F407VET6 |
-| [Open QuadLink in the PCB viewer](https://sanjayg-xls.github.io/SanjayG-xls/?board=quadlink) | [Open STM32F4VE in the PCB viewer](https://sanjayg-xls.github.io/SanjayG-xls/?board=stm32) |
-| [Isometric](assets/quadlink-render.webp) · [Top](assets/quadlink-top.webp) · [Bottom](assets/quadlink-bottom.webp) · [Exploded](assets/quadlink-exploded.webp) · [Architecture](assets/quadlink-architecture.svg) | [Isometric](assets/stm32-render.webp) · [Top](assets/stm32-top.webp) · [Bottom](assets/stm32-bottom.webp) · [Exploded](assets/stm32-exploded.webp) · [Architecture](assets/stm32-architecture.jpg) |
+[![STM32F4VE · Four-layer development board, STM32F407VET6, 82.50 × 92.00 mm](assets/workbench/STM32F4VE-plate.png)](https://github.com/SanjayG-xls/STM32F4VE-PCB-Design)
 
-Both models come from the KiCad assemblies. Open either board to change the camera, explode the modeled components, select reference designators, or inspect schematic and copper-layer drawings.
+I kept the headers near the edges and the clock crystals close to the MCU. This revision is still under design review.
 
-## Platforms and tools
+[GitHub ↗](https://github.com/SanjayG-xls/STM32F4VE-PCB-Design) · [PCBWay ↗](https://www.pcbway.com/project/shareproject/STM32F4VE_Custom_4_Layer_Development_Board_Based_on_the_STM32F407VET6_411882c0.html)
 
-- **Embedded** · STM32F4, NXP MCU platforms, Arduino, Raspberry Pi, C, and STM32CubeIDE.
-- **PCB and circuit design** · KiCad, eSim, EasyEDA, LTspice, and Ngspice.
-- **Digital design and verification** · Verilog, RTL testbenches, Cadence Virtuoso, Spectre, and Verdi.
+<br>
 
-## Technical workflows
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/headings/heading-1.png">
+  <img src="assets/workbench/headings/heading-1.svg" alt="Firmware &amp; robotics" width="938">
+</picture>
 
-| Workflow | Approach |
-|---|---|
-| Board design | Define interfaces and power → capture the schematic → route and review → generate manufacturing outputs |
-| Firmware | Configure clocks and peripherals → bring up interfaces individually → measure timing and behavior |
-| Digital hardware | Write RTL → simulate with testbenches → synthesize → review timing and implementation |
+<table>
+<tr>
+<td width="50%">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/icons/icon-1.png"><img align="left" src="assets/workbench/icons/icon-1.svg" alt="Pixel-art microphone" width="73"></picture>
+<strong><a href="https://github.com/SanjayG-xls/4-Mode-Embedded-Voice-Transformation-System-Using-STM32F4VE">STM32 voice effects ↗</a></strong><br>
+Four audio modes in bare-metal C, from clean speech to a robot voice and echo.
+</td>
+<td width="50%">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/icons/icon-2.png"><img align="left" src="assets/workbench/icons/icon-2.svg" alt="Pixel-art autonomous buggy" width="78"></picture>
+<strong><a href="https://github.com/SanjayG-xls/Line-Follower-LiDAR-Obstacle-Avoidance-Buggy-for-NXP-CUP-INDIA-26">NXP Cup buggy ↗</a></strong><br>
+Python and ROS for line following and LiDAR obstacle avoidance.
+</td>
+</tr>
+</table>
 
-## Experience and education
+<br>
 
-- **Ennovi Mobility Solutions · Electronic Systems Intern · May 2026.** Worked with the electronic systems and automation teams on layout verification, sensors, actuators, and Linux-based systems.
-- **NIELIT · ASIC design training · June–July 2025.** Studied RTL-to-GDSII workflows, including synthesis, physical implementation, timing closure, and sign-off.
-- **Chennai Institute of Technology · 2025–2029.** B.E. Electronics Engineering, VLSI Design & Technology.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/headings/heading-2.png">
+  <img src="assets/workbench/headings/heading-2.svg" alt="Workbench tools" width="938">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/Tools.png">
+  <img src="assets/workbench/Tools.svg" alt="Embedded systems · STM32, NXP, Arduino. PCB design · KiCad, EasyEDA. FPGA and RTL · Verilog, testbenches. Electronics · LTspice, Ngspice, eSim. Firmware · C, Python, STM32CubeIDE, Git, Linux. Digital and analog · Cadence Virtuoso, Spectre, Verdi." width="938">
+</picture>
 
-## GitHub activity
+<br>
 
-29 public repositories as of December 2026. [Repository index](https://github.com/SanjayG-xls?tab=repositories) · [Contribution calendar and recent activity](https://github.com/SanjayG-xls#js-contribution-activity)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/headings/heading-3.png">
+  <img src="assets/workbench/headings/heading-3.svg" alt="From sketch to bench" width="938">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/Workflow.png">
+  <img src="assets/workbench/Workflow.svg" alt="Concept → Schematic → Layout → Assembly → Firmware → Testing" width="938">
+</picture>
 
-## Contact
+<br>
 
-[LinkedIn](https://linkedin.com/in/sanjayg) · [Email](mailto:sanjay@gmail.com) · [GitHub](https://github.com/SanjayG-xls)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/headings/heading-4.png">
+  <img src="assets/workbench/headings/heading-4.svg" alt="Experience &amp; education" width="938">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/timeline.png">
+  <img src="assets/workbench/timeline.svg" alt="Ennovi Mobility Solutions, May 2026 · Electronic Systems Intern, layout verification, sensors and industrial automation. NIELIT, June–July 2025 · ASIC design training, RTL to GDSII, physical implementation and timing closure. Chennai Institute of Technology, 2025–2029 · B.E. Electronics Engineering, VLSI Design and Technology." width="938">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/headings/heading-5.png">
+  <img src="assets/workbench/headings/heading-5.svg" alt="GitHub activity" width="938">
+</picture>
+<a href="https://github.com/SanjayG-xls#js-contribution-activity">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/activity-static.svg">
+  <img src="assets/workbench/activity.svg" alt="Rolling year of public GitHub contributions shown as an LED matrix" width="938">
+</picture>
+</a>
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/icons/icon-7.png"><img align="left" src="assets/workbench/icons/icon-7.svg" alt="Pixel-art Monstera" width="72"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/icons/icon-8.png"><img align="right" src="assets/workbench/icons/icon-8.svg" alt="Pixel-art game controller" width="72"></picture>
+
+**Off the bench**<br>
+I grow indoor plants, lift weights and build small projects for the games I play.
+
+<br clear="both">
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/Contact-footer.png">
+  <img src="assets/workbench/Contact-footer.svg" alt="SG workbench contact panel" width="938">
+</picture>
+
+[GitHub](https://github.com/SanjayG-xls) · [LinkedIn](https://linkedin.com/in/sanjayg) · [Email](mailto:sanjay@gmail.com)

@@ -1,0 +1,120 @@
+"""Build self-contained README animations around the approved artwork."""
+from base64 import b64encode
+from math import sin, tau
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1] / "assets/workbench"
+
+
+def asset(name, width, height, layers, source=None):
+    source = ROOT / (source or f"{name}.png")
+    raster = b64encode(source.read_bytes()).decode("ascii")
+    (ROOT / f"{name}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">'
+        '<style>@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>'
+        f'<image width="{width}" height="{height}" href="data:image/png;base64,{raster}"/>'
+        f'<g class="motion">{layers}</g></svg>\n',
+        encoding="utf-8",
+    )
+
+
+def light(x, y, delay=0, period=8, color="#ffbd64", radius=2):
+    return (f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}" opacity="0">'
+            f'<animate attributeName="opacity" values="0;.75;0;.65;0;0" '
+            f'keyTimes="0;.04;.08;.12;.17;1" begin="{delay}s" dur="{period}s" '
+            'repeatCount="indefinite"/></circle>')
+
+
+def signal(path, duration=8, delay=0, color="#ffbd64"):
+    return (f'<circle r="2" fill="{color}" opacity="0">'
+            f'<animateMotion path="{path}" begin="{delay}s" dur="{duration}s" '
+            'keyPoints="0;1;1" keyTimes="0;.27;1" calcMode="linear" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;.85;.85;0;0" keyTimes="0;.02;.23;.27;1" '
+            f'begin="{delay}s" dur="{duration}s" repeatCount="indefinite"/></circle>')
+
+
+def hero():
+    # The approved 938 × 312 crop places the glass inside these four edges.
+    wave = [" ".join(
+        f'{ "M" if x == 517 else "L"}{x} {155 + 12 * sin((x-517)*tau/31 + phase*tau/12):.2f}'
+        for x in range(517, 618)) for phase in range(13)]
+    grid = "".join(
+        f'<path d="M{x} 137v34"/>' for x in range(519, 618, 12)
+    ) + '<path d="M516 143h103m-103 12h103m-103 12h103"/>'
+    scope = (
+        '<clipPath id="glass"><path d="M517 121l98 1 3 69-100 2z"/></clipPath>'
+        '<g clip-path="url(#glass)" opacity="0"><set attributeName="opacity" to="1" begin=".4s"/>'
+        '<rect x="516" y="137" width="103" height="34" fill="#062514"/>'
+        f'<g stroke="#25623a" stroke-width=".55">{grid}</g>'
+        f'<path d="{wave[0]}" fill="none" stroke="#6cdebd" stroke-opacity=".19" stroke-width="3.4">'
+        f'<animate attributeName="d" values="{";".join(wave)}" begin=".4s" dur="4s" repeatCount="indefinite"/></path>'
+        f'<path d="{wave[0]}" fill="none" stroke="#80f2a5" stroke-width="1.25">'
+        f'<animate attributeName="d" values="{";".join(wave)}" begin=".4s" dur="4s" repeatCount="indefinite"/></path>'
+        '<rect x="518" y="121" width="4" height="72" fill="#a0ffd2" opacity=".08">'
+        '<animate attributeName="x" from="516" to="618" dur="4s" repeatCount="indefinite"/></rect></g>'
+    )
+    lamp = ('<ellipse cx="747" cy="77" rx="29" ry="10" transform="rotate(23 747 77)" '
+            'fill="#fff0d3" opacity="0"><animate attributeName="opacity" values="0;.025;0" '
+            'dur="11s" repeatCount="indefinite"/></ellipse>')
+    mark = ('<circle r="1.4" fill="#fff0d3" opacity="0">'
+            '<animateMotion path="M70 47H50l-7 7 6 8h17l4 5-7 8H44 M108 47H87l-9 9v12l7 7h23V62H94" '
+            'dur="1.6s" begin=".1s"/><animate attributeName="opacity" values="0;.8;0" dur="1.6s" '
+            'begin=".1s"/></circle>')
+    asset("workbench-hero", 938, 312,
+          scope + lamp + mark + light(650, 266, 1, color="#6cdebd", radius=1.9)
+          + light(783, 114, 4, 13, radius=.8)
+          + signal("M0 273H48l12 10h182l10-10h41", 11, 1),
+          "Sanjay-Workbench-Banner.png")
+
+
+def main():
+    hero()
+    for i, start in enumerate((357, 368, 308, 380, 414, 290)):
+        name = f"headings/heading-{i}"
+        height = Image.open(ROOT / f"{name}.png").height / 2
+        asset(name, 938, height,
+              signal(f"M{start} 19H{823}l11-10h65l11 10h21", 8 + i * .55, i * .65)
+              + light(932, 19, 2 + i * .7, 8 + i * .55))
+    flow = "".join(light(x, 26, i * 1.12, 11, "#78edbd", 8)
+                   for i, x in enumerate((62, 226, 389, 548, 713, 875)))
+    flow += "".join(signal(f"M{x} 20h27l9 9h30", 11, .85+i*1.12)
+                    for i, x in enumerate((119, 282, 446, 610, 773)))
+    asset("Workflow", 938, 85, flow)
+    asset("Contact-footer", 938, 111,
+          signal("M535 54h74l16-15h90l16 14h160", 11, 1)
+          + light(891, 54, 4, 11, radius=7))
+    tool_effects = light(119, 39, 1, 12, radius=2)
+    tool_effects += signal("M324 48h11l14-8h10", 13, 4, "#ffbd64")
+    tool_effects += "".join(light(586+x, 45+y, 7+i*.3, 14, "#6cdebd", 2)
+                            for i, (x, y) in enumerate(((0, 0), (7, 3), (14, 6))))
+    tool_effects += signal("M803 45h5l3-8 5 14 5-12 4 6h8", 15, 9, "#82ffcb")
+    asset("Tools", 938, 164, tool_effects)
+    asset("timeline", 938, 203, signal("M8 12V157", 11, .8, "#6cdebd")
+          + light(8, 86, 2.1, 11) + light(8, 158, 3.1, 11))
+    for i in range(9):
+        relative = f"icons/icon-{i}"
+        width, height = Image.open(ROOT / f"{relative}.png").size
+        effect = light(width*.56, height*.57, .7+i*.56, 8+i*.4, radius=2.4)
+        if i == 0:
+            effect = ('<g opacity="0"><path d="M73 64h6v12h-6zM101 61h5v13h-5z" fill="#39343a"/>'
+                      '<path d="M73 73h6m22-2h5" stroke="#e5c9a8" stroke-width="2"/>'
+                      '<animate attributeName="opacity" values="0;0;1;1;0;0" '
+                      'keyTimes="0;.53;.536;.55;.556;1" dur="6.4s" repeatCount="indefinite"/></g>'
+                      + light(63, 52, 1, 9, radius=3))
+        elif i == 1:
+            effect = "".join(
+                f'<path d="M{x} 62v{length}" stroke="#6cdebd" stroke-width="2" opacity="0">'
+                f'<animate attributeName="opacity" values="0;.6;.15;.7;0;0" begin="{delay}s" '
+                'dur="5s" repeatCount="indefinite"/></path>'
+                for x, length, delay in ((145, 7, .3), (151, 13, .4), (157, 9, .5)))
+        elif i == 2:
+            effect = ('<path d="M114 35q23 0 40 12" fill="none" stroke="#6cdebd" opacity="0">'
+                      '<animate attributeName="opacity" values="0;.5;0;0" dur="6s" repeatCount="indefinite"/>'
+                      '<animateTransform attributeName="transform" type="rotate" '
+                      'values="-8 92 38;12 92 38;12 92 38" keyTimes="0;.4;1" dur="6s" repeatCount="indefinite"/></path>')
+        asset(relative, width, height, effect)
+
+
+if __name__ == "__main__":
+    main()
