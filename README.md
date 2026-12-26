@@ -19,13 +19,13 @@
 
 I routed five USB links on this board and added test pads for probing the power rails and USB-C controller. Bench testing is next.
 
-[GitHub ↗](https://github.com/SanjayG-xls/QuadLink---USB-HUB-High-Speed-480Mb-S-Custom-PCB-Design) · [PCBWay ↗](https://www.pcbway.com/project/shareproject/QUADLINK_Four_Port_USB_2_0_Hub_with_Per_Port_Power_Control_9476e6d2.html)
+<a href="https://github.com/SanjayG-xls/QuadLink---USB-HUB-High-Speed-480Mb-S-Custom-PCB-Design"><img src="assets/workbench/links/github.svg" alt="" width="17" height="17" align="absmiddle"> GitHub ↗</a> · <a href="https://www.pcbway.com/project/shareproject/QUADLINK_Four_Port_USB_2_0_Hub_with_Per_Port_Power_Control_9476e6d2.html"><img src="assets/workbench/links/board.svg" alt="" width="17" height="17" align="absmiddle"> PCBWay ↗</a>
 
 [![STM32F4VE · Four-layer development board, STM32F407VET6, 82.50 × 92.00 mm](assets/workbench/STM32F4VE-plate.png)](https://github.com/SanjayG-xls/STM32F4VE-PCB-Design)
 
 I kept the headers near the edges and the clock crystals close to the MCU. This revision is still under design review.
 
-[GitHub ↗](https://github.com/SanjayG-xls/STM32F4VE-PCB-Design) · [PCBWay ↗](https://www.pcbway.com/project/shareproject/STM32F4VE_Custom_4_Layer_Development_Board_Based_on_the_STM32F407VET6_411882c0.html)
+<a href="https://github.com/SanjayG-xls/STM32F4VE-PCB-Design"><img src="assets/workbench/links/github.svg" alt="" width="17" height="17" align="absmiddle"> GitHub ↗</a> · <a href="https://www.pcbway.com/project/shareproject/STM32F4VE_Custom_4_Layer_Development_Board_Based_on_the_STM32F407VET6_411882c0.html"><img src="assets/workbench/links/board.svg" alt="" width="17" height="17" align="absmiddle"> PCBWay ↗</a>
 
 <br>
 
@@ -108,4 +108,4 @@ I grow indoor plants, lift weights and build small projects for the games I play
   <img src="assets/workbench/Contact-footer.svg" alt="SG workbench contact panel" width="938">
 </picture>
 
-[GitHub](https://github.com/SanjayG-xls) · [LinkedIn](https://www.linkedin.com/in/sanjayg23/) · [Email](mailto:sanjay@gmail.com)
+<a href="https://github.com/SanjayG-xls"><img src="assets/workbench/links/github.svg" alt="" width="17" height="17" align="absmiddle"> GitHub</a> · <a href="https://www.linkedin.com/in/sanjayg23/"><img src="assets/workbench/links/linkedin.svg" alt="" width="17" height="17" align="absmiddle"> LinkedIn</a> · <a href="mailto:sanjay@gmail.com"><img src="assets/workbench/links/mail.svg" alt="" width="17" height="17" align="absmiddle"> Email</a>
