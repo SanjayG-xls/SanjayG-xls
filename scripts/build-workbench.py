@@ -144,8 +144,8 @@ def main():
                             for i, (x, y) in enumerate(((0, 0), (7, 3), (14, 6))))
     tool_effects += signal("M803 45h5l3-8 5 14 5-12 4 6h8", 15, 9, "#82ffcb")
     asset("Tools", 938, 164, tool_effects)
-    asset("timeline", 938, 203, signal("M8 12V157", 11, .8, "#6cdebd")
-          + light(8, 86, 2.1, 11) + light(8, 158, 3.1, 11))
+    timeline_height = Image.open(ROOT / "timeline.png").height / 2
+    asset("timeline", 938, timeline_height, signal(f"M8 12V{timeline_height-50}", 11, .8, "#6cdebd"))
     for i in range(9):
         relative = f"icons/icon-{i}"
         clear_sprite_background(ROOT / f"{relative}.png")

@@ -79,7 +79,7 @@ Python and ROS for line following and LiDAR obstacle avoidance.
 </picture>
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/timeline.png">
-  <img src="assets/workbench/timeline.svg" alt="Ennovi Mobility Solutions, May 2026 · Electronic Systems Intern, layout verification, sensors and industrial automation. NIELIT, June–July 2025 · ASIC design training, RTL to GDSII, physical implementation and timing closure. Chennai Institute of Technology, 2025–2029 · B.E. Electronics Engineering, VLSI Design and Technology." width="938">
+  <img src="assets/workbench/timeline.svg" alt="Ennovi Mobility Solutions, May 2026 · Electronic Systems Intern, layout verification, sensors and industrial automation. NIELIT, June–July 2025 · ASIC design training, RTL to GDSII, physical implementation and timing closure. Chennai Institute of Technology, 2025–2029 · B.E. Electronics Engineering, VLSI Design and Technology. FOSSEE, IIT Bombay ? eSim Research Migration Project. NxtJob ? job-search and networking support. Altium PCB Design and Microchip Logic Circuit Design 101 credentials. Nexathon 2026 ? second prize in Industrial Automation for Machine Failure Predictor." width="938">
 </picture>
 
 <br>
@@ -108,4 +108,4 @@ I grow indoor plants, lift weights and build small projects for the games I play
   <img src="assets/workbench/Contact-footer.svg" alt="SG workbench contact panel" width="938">
 </picture>
 
-[GitHub](https://github.com/SanjayG-xls) · [LinkedIn](https://linkedin.com/in/sanjayg) · [Email](mailto:sanjay@gmail.com)
+[GitHub](https://github.com/SanjayG-xls) · [LinkedIn](https://www.linkedin.com/in/sanjayg23/) · [Email](mailto:sanjay@gmail.com)
