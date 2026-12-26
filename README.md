@@ -19,13 +19,13 @@
 
 I routed five USB links on this board and added test pads for probing the power rails and USB-C controller. Bench testing is next.
 
-<a href="https://github.com/SanjayG-xls/QuadLink---USB-HUB-High-Speed-480Mb-S-Custom-PCB-Design"><img src="assets/workbench/links/github.svg" alt="" width="17" height="17" align="absmiddle"> GitHub ↗</a> · <a href="https://www.pcbway.com/project/shareproject/QUADLINK_Four_Port_USB_2_0_Hub_with_Per_Port_Power_Control_9476e6d2.html"><img src="assets/workbench/links/board.svg" alt="" width="17" height="17" align="absmiddle"> PCBWay ↗</a>
+<a href="https://github.com/SanjayG-xls/QuadLink---USB-HUB-High-Speed-480Mb-S-Custom-PCB-Design"><img src="assets/workbench/links/github-button.svg" alt="GitHub" width="89" height="32"></a> · <a href="https://www.pcbway.com/project/shareproject/QUADLINK_Four_Port_USB_2_0_Hub_with_Per_Port_Power_Control_9476e6d2.html"><img src="assets/workbench/links/board-button.svg" alt="PCBWay" width="96" height="32"></a>
 
 [![STM32F4VE · Four-layer development board, STM32F407VET6, 82.50 × 92.00 mm](assets/workbench/STM32F4VE-plate.png)](https://github.com/SanjayG-xls/STM32F4VE-PCB-Design)
 
 I kept the headers near the edges and the clock crystals close to the MCU. This revision is still under design review.
 
-<a href="https://github.com/SanjayG-xls/STM32F4VE-PCB-Design"><img src="assets/workbench/links/github.svg" alt="" width="17" height="17" align="absmiddle"> GitHub ↗</a> · <a href="https://www.pcbway.com/project/shareproject/STM32F4VE_Custom_4_Layer_Development_Board_Based_on_the_STM32F407VET6_411882c0.html"><img src="assets/workbench/links/board.svg" alt="" width="17" height="17" align="absmiddle"> PCBWay ↗</a>
+<a href="https://github.com/SanjayG-xls/STM32F4VE-PCB-Design"><img src="assets/workbench/links/github-button.svg" alt="GitHub" width="89" height="32"></a> · <a href="https://www.pcbway.com/project/shareproject/STM32F4VE_Custom_4_Layer_Development_Board_Based_on_the_STM32F407VET6_411882c0.html"><img src="assets/workbench/links/board-button.svg" alt="PCBWay" width="96" height="32"></a>
 
 <br>
 
@@ -79,7 +79,7 @@ Python and ROS for line following and LiDAR obstacle avoidance.
 </picture>
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/timeline.png">
-  <img src="assets/workbench/timeline.svg" alt="Ennovi Mobility Solutions, May 2026 · Electronic Systems Intern, layout verification, sensors and industrial automation. NIELIT, June–July 2025 · ASIC design training, RTL to GDSII, physical implementation and timing closure. Chennai Institute of Technology, 2025–2029 · B.E. Electronics Engineering, VLSI Design and Technology. FOSSEE, IIT Bombay ? eSim Research Migration Project. NxtJob ? job-search and networking support. Altium PCB Design and Microchip Logic Circuit Design 101 credentials. Nexathon 2026 ? second prize in Industrial Automation for Machine Failure Predictor." width="938">
+  <img src="assets/workbench/timeline.svg" alt="BorgWarner, Project Engineering Intern, November 2026 to present. Chennai Institute of Technology, Project Intern in Internet of Things, October to December 2026. NIELIT, ASIC Design Program Intern, June to July 2026. ENNOVI, Electronic Systems Intern, May 2026. NxtJob.ai, Operations Associate Intern, August to October 2025. Chennai Institute of Technology, B.E. Electronics Engineering (VLSI Design and Technology), 2025 to 2029. FOSSEE, IIT Bombay, eSim Research Migration Project. PCB Design credential from Altium and Logic Circuit Design 101 from Microchip. Second prize at Nexathon 2026 in Industrial Automation." width="938">
 </picture>
 
 <br>
@@ -110,4 +110,4 @@ On [Wildrekt](https://www.youtube.com/@Wildrekt), I post Minecraft videos and sh
   <img src="assets/workbench/Contact-footer.svg" alt="SG workbench contact panel" width="938">
 </picture>
 
-<a href="https://github.com/SanjayG-xls"><img src="assets/workbench/links/github.svg" alt="" width="17" height="17" align="absmiddle"> GitHub</a> · <a href="https://www.linkedin.com/in/sanjayg23/"><img src="assets/workbench/links/linkedin.svg" alt="" width="17" height="17" align="absmiddle"> LinkedIn</a> · <a href="https://www.youtube.com/@Wildrekt"><img src="assets/workbench/links/youtube.svg" alt="" width="17" height="17" align="absmiddle"> YouTube</a> · <a href="mailto:sanjay@gmail.com"><img src="assets/workbench/links/mail.svg" alt="" width="17" height="17" align="absmiddle"> Email</a>
+<a href="https://github.com/SanjayG-xls"><img src="assets/workbench/links/github-button.svg" alt="GitHub" width="89" height="32"></a> · <a href="https://www.linkedin.com/in/sanjayg23/"><img src="assets/workbench/links/linkedin-button.svg" alt="LinkedIn" width="99" height="32"></a> · <a href="https://www.youtube.com/@Wildrekt"><img src="assets/workbench/links/youtube-button.svg" alt="YouTube" width="101" height="32"></a> · <a href="mailto:sanjay@gmail.com"><img src="assets/workbench/links/mail-button.svg" alt="Email" width="82" height="32"></a>
