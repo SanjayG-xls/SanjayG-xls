@@ -101,6 +101,8 @@ Python and ROS for line following and LiDAR obstacle avoidance.
 **Off the bench**<br>
 I grow indoor plants, lift weights and build small projects for the games I play.
 
+On [Wildrekt](https://www.youtube.com/@Wildrekt), I post Minecraft videos and share what I’m building, including electronics and coding projects.
+
 <br clear="both">
 
 <picture>
@@ -108,4 +110,4 @@ I grow indoor plants, lift weights and build small projects for the games I play
   <img src="assets/workbench/Contact-footer.svg" alt="SG workbench contact panel" width="938">
 </picture>
 
-<a href="https://github.com/SanjayG-xls"><img src="assets/workbench/links/github.svg" alt="" width="17" height="17" align="absmiddle"> GitHub</a> · <a href="https://www.linkedin.com/in/sanjayg23/"><img src="assets/workbench/links/linkedin.svg" alt="" width="17" height="17" align="absmiddle"> LinkedIn</a> · <a href="mailto:sanjay@gmail.com"><img src="assets/workbench/links/mail.svg" alt="" width="17" height="17" align="absmiddle"> Email</a>
+<a href="https://github.com/SanjayG-xls"><img src="assets/workbench/links/github.svg" alt="" width="17" height="17" align="absmiddle"> GitHub</a> · <a href="https://www.linkedin.com/in/sanjayg23/"><img src="assets/workbench/links/linkedin.svg" alt="" width="17" height="17" align="absmiddle"> LinkedIn</a> · <a href="https://www.youtube.com/@Wildrekt"><img src="assets/workbench/links/youtube.svg" alt="" width="17" height="17" align="absmiddle"> YouTube</a> · <a href="mailto:sanjay@gmail.com"><img src="assets/workbench/links/mail.svg" alt="" width="17" height="17" align="absmiddle"> Email</a>
