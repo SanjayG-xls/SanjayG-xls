@@ -79,7 +79,7 @@ Python and ROS for line following and LiDAR obstacle avoidance.
 </picture>
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/workbench/timeline.png">
-  <img src="assets/workbench/timeline.svg" alt="BorgWarner, Project Engineering Intern, November 2026 to present. Chennai Institute of Technology, Project Intern in Internet of Things, October to December 2026. NIELIT, ASIC Design Program Intern, June to July 2026. ENNOVI, Electronic Systems Intern, May 2026. NxtJob.ai, Operations Associate Intern, August to October 2025. Chennai Institute of Technology, B.E. Electronics Engineering (VLSI Design and Technology), 2025 to 2029. FOSSEE, IIT Bombay, eSim Research Migration Project. PCB Design credential from Altium and Logic Circuit Design 101 from Microchip. Second prize at Nexathon 2026 in Industrial Automation." width="938">
+  <img src="assets/workbench/timeline.svg" alt="BorgWarner, Project Engineering Intern, November 2026 to present. Chennai Institute of Technology, Project Intern in Internet of Things, October to December 2026. NIELIT, ASIC Design Program Intern, June to July 2026. ENNOVI, Electronic Systems Intern, May 2026. NxtJob.ai, Operations Associate Intern, August to October 2025. Chennai Institute of Technology, B.E. Electronics Engineering (VLSI Design and Technology), 2025 to 2029." width="938">
 </picture>
 
 <br>
