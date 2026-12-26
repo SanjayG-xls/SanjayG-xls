@@ -25,7 +25,7 @@ I’m an electronics engineering student at Chennai Institute of Technology. My 
 
 | QuadLink QL-04 | STM32F4VE |
 |:--:|:--:|
-| [![QuadLink assembly rotating in 3D](assets/quadlink-rotation.webp)](https://sanjayg-xls.github.io/SanjayG-xls/?board=quadlink) | [![STM32F4VE assembly rotating in 3D](assets/stm32-rotation.webp)](https://sanjayg-xls.github.io/SanjayG-xls/?board=stm32) |
+| [![Open the interactive QuadLink 3D model](assets/quadlink-render.webp)](https://sanjayg-xls.github.io/SanjayG-xls/?board=quadlink) | [![Open the interactive STM32F4VE 3D model](assets/stm32-render.webp)](https://sanjayg-xls.github.io/SanjayG-xls/?board=stm32) |
 | 81.23 × 46.02 mm · Four copper layers · USB2514B | 82.50 × 92.00 mm · Four copper layers · STM32F407VET6 |
 | [Open QuadLink in the PCB viewer](https://sanjayg-xls.github.io/SanjayG-xls/?board=quadlink) | [Open STM32F4VE in the PCB viewer](https://sanjayg-xls.github.io/SanjayG-xls/?board=stm32) |
 | [Isometric](assets/quadlink-render.webp) · [Top](assets/quadlink-top.webp) · [Bottom](assets/quadlink-bottom.webp) · [Exploded](assets/quadlink-exploded.webp) · [Architecture](assets/quadlink-architecture.svg) | [Isometric](assets/stm32-render.webp) · [Top](assets/stm32-top.webp) · [Bottom](assets/stm32-bottom.webp) · [Exploded](assets/stm32-exploded.webp) · [Architecture](assets/stm32-architecture.jpg) |

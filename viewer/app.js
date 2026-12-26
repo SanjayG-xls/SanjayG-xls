@@ -10,6 +10,7 @@ const status = $('status');
 const initialTheme = localStorage.getItem('pcb-theme') ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 let renderer, scene, controls, camera, model, parts = [], masks = [], substrate = [], legend = [], selected = null, outline;
 let ortho = false, radius = .1, home = 'iso';
+let spinEnabled = false, spinResume;
 const target = new T.Vector3();
 const directions = {iso:[.95,1.05,1.25],top:[0,1,.0001],bottom:[0,-1,-.0001],front:[0,.06,1],side:[1,.06,0]};
 
@@ -34,12 +35,19 @@ function resize() {
 function cameraMode() {
   const pos = camera?.position.clone();
   const oldTarget = controls?.target.clone();
-  const auto = controls?.autoRotate ?? false;
+  clearTimeout(spinResume);
   controls?.dispose();
   camera = ortho ? new T.OrthographicCamera(-1,1,1,-1,.0001,50) : new T.PerspectiveCamera(38,1,.0001,50);
   controls = new OrbitControls(camera,renderer.domElement);
-  controls.autoRotate = auto;
+  controls.autoRotate = spinEnabled;
   controls.autoRotateSpeed = 1.35;
+  controls.addEventListener('start',()=>{
+    clearTimeout(spinResume);
+    controls.autoRotate=false;
+  });
+  controls.addEventListener('end',()=>{
+    if (spinEnabled) spinResume=setTimeout(()=>{controls.autoRotate=spinEnabled;},1500);
+  });
   controls.minDistance = radius*.35;
   controls.maxDistance = radius*12;
   if (pos) {
@@ -171,8 +179,14 @@ async function launch() {
   };
   for(const button of document.querySelectorAll('[data-view]'))button.onclick=()=>view(button.dataset.view);
   $('projection').onclick=()=>{ortho=!ortho;cameraMode();};
-  $('spin').onclick=()=>{controls.autoRotate=!controls.autoRotate;$('spin').setAttribute('aria-pressed',String(controls.autoRotate));};
-  $('reset').onclick=()=>{controls.autoRotate=false;$('copper').checked=false;$('spin').setAttribute('aria-pressed','false');$('explode').value=0;updateParts();view('iso');};
+  function setSpin(enabled) {
+    clearTimeout(spinResume);
+    spinEnabled=enabled;
+    controls.autoRotate=enabled;
+    $('spin').setAttribute('aria-pressed',String(enabled));
+  }
+  $('spin').onclick=()=>setSpin(!spinEnabled);
+  $('reset').onclick=()=>{setSpin(false);$('copper').checked=false;$('explode').value=0;updateParts();view('iso');};
   $('full').onclick=async()=>{try{await (document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen());}catch{status.hidden=false;text('status','Fullscreen is unavailable in this browser.');}};
   view(home);
   status.hidden=true;
