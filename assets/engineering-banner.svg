@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290">
+<title>Sanjay G. | Embedded systems and hardware engineering</title>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#283b4b" stroke-width=".8"/></pattern></defs>
+<rect width="1200" height="290" rx="15" fill="#13202a"/>
+<rect x="15" y="15" width="1170" height="260" rx="9" fill="url(#grid)" stroke="#40535e"/>
+<path d="M713 79h101l49 45h110m-227 60h103l45-43h79m-221 78h65l57-54h99m-6-90h37l33-24h100m-167 146h38l43 36h93m-98-101h88" fill="none" stroke="#76c6ae" stroke-width="2"/>
+<g fill="#13202a" stroke="#76c6ae" stroke-width="2"><circle cx="713" cy="79" r="5"/><circle cx="746" cy="184" r="5"/><circle cx="752" cy="219" r="5"/><circle cx="1144" cy="51" r="5"/><circle cx="1144" cy="233" r="5"/></g>
+<rect x="931" y="77" width="101" height="120" rx="9" fill="#263b47" stroke="#9ad8c6" stroke-width="2"/>
+<circle cx="949" cy="95" r="5" fill="#d8b679"/>
+<path d="M947 136h68m-68 11h37m-37 11h53" stroke="#769ca4" stroke-width="1.5"/>
+<text x="65" y="88" fill="#81d5bd" font-family="Consolas,monospace" font-size="18" letter-spacing="3">ELECTRONICS ENGINEERING PORTFOLIO</text>
+<text x="59" y="165" fill="#f1f5f6" font-family="Arial,sans-serif" font-weight="700" font-size="77">Sanjay G.</text>
+<text x="65" y="216" fill="#b9c7cf" font-family="Arial,sans-serif" font-size="25">Embedded systems · PCB design · FPGA development</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 218" role="img" aria-labelledby="title desc">
+  <title id="title">STM32F4VE voice processing firmware</title>
+  <desc id="desc">Timer 3 triggers ADC capture. DMA moves samples to the processing callbacks. The result is buffered in SRAM and sent over I2S during playback.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="#147e69"/></marker>
+  </defs>
+  <rect width="880" height="218" fill="#edf2f3" rx="12"/>
+  <g font-family="system-ui,sans-serif" fill="#162737">
+    <text x="24" y="43" font-size="24" font-weight="700">STM32F4VE voice processing</text>
+    <text x="24" y="72" font-size="13">16 kHz capture triggered by Timer 3</text>
+    <g fill="#fff" stroke="#8a9caa">
+      <rect x="24" y="94" width="165" height="58" rx="4"/>
+      <rect x="223" y="94" width="203" height="58" rx="4"/>
+      <rect x="460" y="94" width="165" height="58" rx="4"/>
+      <rect x="659" y="94" width="197" height="58" rx="4"/>
+    </g>
+    <g stroke="#147e69" stroke-width="2" marker-end="url(#arrow)"><path d="M193 123h24"/><path d="M430 123h24"/><path d="M629 123h24"/></g>
+    <g font-size="15" font-weight="700">
+      <text x="38" y="119">ADC1 + DMA</text><text x="237" y="119">DSP callbacks</text>
+      <text x="474" y="119">SRAM buffer</text><text x="673" y="119">I2S + DMA</text>
+    </g>
+    <g font-size="12">
+      <text x="38" y="139">Microphone capture</text><text x="237" y="139">Filter, apply effect, clip</text>
+      <text x="474" y="139">Processed PCM</text><text x="673" y="139">Playback on release</text>
+    </g>
+    <text x="24" y="184" font-size="13">Push button selects an effect or starts recording. The WS2812B ring shows the active mode.</text>
+  </g>
+</svg>

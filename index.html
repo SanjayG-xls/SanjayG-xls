@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCB Workbench | Sanjay G.</title><link rel="stylesheet" href="./viewer/style.css">
+<script type="importmap">{"imports":{"three":"./viewer/vendor/three.module.min.js"}}</script></head>
+<body>
+<header><div><a href="https://github.com/SanjayG-xls">Sanjay G.</a><span class="slash">/</span><strong>PCB Workbench</strong></div><button id="theme">Light theme</button></header>
+<main>
+<nav aria-label="Select board" id="boards"><a data-board="quadlink" href="?board=quadlink">QuadLink QL-04</a><a data-board="stm32" href="?board=stm32">STM32F4VE</a></nav>
+<div class="workspace">
+<section class="stage" aria-label="Interactive 3D board">
+<div class="toolbar" aria-label="Camera controls">
+<button data-view="iso">Isometric</button><button data-view="top">Top</button><button data-view="bottom">Bottom</button><button data-view="front">Front</button><button data-view="side">Side</button>
+<button id="projection">Orthographic</button><button id="spin" aria-pressed="false">Auto rotate</button><button id="reset">Reset</button><button id="full">Fullscreen</button>
+</div>
+<div id="viewport"><p id="status" role="status">Loading CAD model…</p></div>
+<div class="stage-foot">Drag to orbit · Right-drag to pan · Scroll or pinch to zoom</div>
+</section>
+<aside class="inspection">
+<details open><summary>Board information</summary><div class="section"><h1 id="board-name"></h1><p id="description"></p><dl id="specs"></dl><p id="model-note" class="note"></p><div class="links"><a id="repo">Source repository</a><a id="cad">KiCad PCB</a></div></div></details>
+<details open><summary>Component inspection</summary><div class="section">
+<label>Component <select id="component"><option value="">Select a component</option></select></label><dl id="part-info"><dt>Selection</dt><dd>Click a component in the viewport.</dd></dl>
+<label class="check"><input type="checkbox" id="top" checked> Top components</label><label class="check" id="bottom-row" hidden><input type="checkbox" id="bottom-components" checked> Bottom components</label>
+<label class="check" id="mask-row" hidden><input type="checkbox" id="mask" checked> Solder mask</label>
+<label class="check" id="copper-row" hidden><input type="checkbox" id="copper"> Copper inspection</label>
+<label>Exploded view <input id="explode" type="range" min="0" max="100" value="0"></label>
+</div></details>
+<details open><summary>Layout and schematic</summary><div class="section">
+<label>Drawing <select id="drawing"></select></label>
+<a id="preview-link" target="_blank" rel="noopener"><img id="preview" alt="" loading="lazy"></a>
+</div></details>
+</aside>
+</div>
+</main>
+<script type="module" src="./viewer/app.js"></script>
+</body></html>
