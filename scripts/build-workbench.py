@@ -49,7 +49,7 @@ def asset(name, width, height, layers, source=None):
     (ROOT / f"{name}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">'
         '<style>@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>'
-        f'<image width="{width}" height="{height}" href="data:image/png;base64,{raster}"/>'
+        f'<image id="art" width="{width}" height="{height}" href="data:image/png;base64,{raster}"/>'
         f'<g class="motion">{layers}</g></svg>\n',
         encoding="utf-8",
     )
@@ -68,6 +68,15 @@ def signal(path, duration=8, delay=0, color="#ffbd64"):
             'keyPoints="0;1;1" keyTimes="0;.27;1" calcMode="linear" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values="0;.85;.85;0;0" keyTimes="0;.02;.23;.27;1" '
             f'begin="{delay}s" dur="{duration}s" repeatCount="indefinite"/></circle>')
+
+
+def idle_patch(shape, displacement, duration):
+    return (f'<clipPath id="idle"><path d="{shape}"/></clipPath>'
+            '<g opacity="0"><use href="#art" clip-path="url(#idle)">'
+            f'<animateTransform attributeName="transform" type="translate" values="0 0;{displacement};0 0;0 0" '
+            f'keyTimes="0;.07;.14;1" dur="{duration}s" repeatCount="indefinite"/></use>'
+            f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.03;.12;.15;1" '
+            f'dur="{duration}s" repeatCount="indefinite"/></g>')
 
 
 def hero():
@@ -119,7 +128,14 @@ def main():
     flow += "".join(signal(f"M{x} 20h27l9 9h30", 11, .85+i*1.12)
                     for i, x in enumerate((119, 282, 446, 610, 773)))
     asset("Workflow", 938, 85, flow)
-    asset("Contact-footer", 938, 111,
+    footer_startup = (
+        '<g transform="translate(26 24) scale(1 1.12)"><circle r="1.7" fill="#fff0d3" opacity="0">'
+        '<animateMotion path="M33 5H12L5 12v4l5 5h18l5 4v4l-6 6H6M73 5H51l-8 8v15l7 7h23V21H60" '
+        'dur="1.7s" begin=".2s"/><animate attributeName="opacity" values="0;.8;0" '
+        'dur="1.7s" begin=".2s"/></circle></g>'
+    )
+    asset("Contact-footer", 938, 111, footer_startup
+          +
           signal("M535 54h74l16-15h90l16 14h160", 11, 1)
           + light(891, 54, 4, 11, radius=7))
     tool_effects = light(119, 39, 1, 12, radius=2)
@@ -140,7 +156,8 @@ def main():
                       '<path d="M73 73h6m22-2h5" stroke="#e5c9a8" stroke-width="2"/>'
                       '<animate attributeName="opacity" values="0;0;1;1;0;0" '
                       'keyTimes="0;.53;.536;.55;.556;1" dur="6.4s" repeatCount="indefinite"/></g>'
-                      + light(63, 52, 1, 9, radius=3))
+                      + light(63, 52, 1, 9, radius=3)
+                      + idle_patch("M126 68l8-12 13 1 3 13-13 14-11 1z", "0 -2", 10))
         elif i == 1:
             effect = "".join(
                 f'<path d="M{x} 62v{length}" stroke="#6cdebd" stroke-width="2" opacity="0">'
@@ -152,6 +169,10 @@ def main():
                       '<animate attributeName="opacity" values="0;.5;0;0" dur="6s" repeatCount="indefinite"/>'
                       '<animateTransform attributeName="transform" type="rotate" '
                       'values="-8 92 38;12 92 38;12 92 38" keyTimes="0;.4;1" dur="6s" repeatCount="indefinite"/></path>')
+        elif i == 7:
+            effect = idle_patch("M82 27l12-12 31 1 16 18 2 32-15 15-34-15-14-20z", "2 -1", 12)
+        elif i == 8:
+            effect = light(114, 98, 2.1, 11, "#6cdebd", 7)
         asset(relative, width, height, effect)
 
 

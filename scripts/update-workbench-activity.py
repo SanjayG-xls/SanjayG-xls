@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+from base64 import b64encode
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -45,12 +46,16 @@ def fetch_public_calendar():
 def render(cells, total, animated):
     start = cells[0][0] - timedelta(days=(cells[0][0].weekday()+1) % 7)
     last_day = max((day for day, count, _ in cells if count), default=None)
+    font = b64encode((DEST / "source/preview/fonts/IBMPlexMono-Medium.ttf").read_bytes()).decode("ascii")
     chunks = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 938 208" role="img" aria-labelledby="title">',
         f'<title id="title">{total} public GitHub contributions through {cells[-1][0]}</title>',
-        '<style>@media(prefers-reduced-motion:reduce){.scan{display:none}}</style>',
+        f'<style>@font-face{{font-family:IBM;src:url(data:font/ttf;base64,{font})}}'
+        '@keyframes led-start{from{opacity:.23}to{opacity:1}}'
+        '.led{animation:led-start .32s var(--delay) both}'
+        '@media(prefers-reduced-motion:reduce){.scan{display:none}.led{animation:none}}</style>',
         '<rect x=".5" y=".5" width="937" height="207" rx="6" fill="#0a151b" stroke="#283840"/>',
-        '<g font-family="monospace" font-size="15" fill="#9fadb9">',
+        '<g font-family="IBM,monospace" font-size="15" fill="#9fadb9">',
         f'<text x="24" y="34"><tspan fill="#6cdebd">{total:,} contributions</tspan> in the last year</text>',
         '<text x="765" y="34">Less</text><text x="881" y="34">More</text>',
     ]
@@ -63,7 +68,8 @@ def render(cells, total, animated):
         if (day.day == 1 or last_label == -4) and week-last_label >= 3:
             chunks.append(f'<text x="{x:.2f}" y="65" font-size="12">{day:%b}</text>')
             last_label = week
-        chunks.append(f'<circle cx="{x:.2f}" cy="{y}" r="5" fill="{COLORS[level]}"><title>{day} · {count}</title></circle>')
+        startup = f' class="led" style="--delay:{week*.025:.3f}s"' if animated and count else ""
+        chunks.append(f'<circle cx="{x:.2f}" cy="{y}" r="5" fill="{COLORS[level]}"{startup}><title>{day} · {count}</title></circle>')
         if animated and count:
             repeat = f'<animate attributeName="opacity" values="0;.24;0;0" dur="15s" begin="{week*.035:.3f}s" keyTimes="0;.025;.05;1" repeatCount="indefinite"/>'
             radius = 6 if day == last_day else 5
