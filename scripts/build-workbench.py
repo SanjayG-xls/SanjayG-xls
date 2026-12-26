@@ -1,10 +1,46 @@
 """Build self-contained README animations around the approved artwork."""
+import argparse
 from base64 import b64encode
+from collections import deque
 from math import sin, tau
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1] / "assets/workbench"
+
+
+def clear_sprite_background(path):
+    image = Image.open(path).convert("RGBA")
+    pixels = image.load()
+    width, height = image.size
+    background = pixels[0, 0][:3]
+    edge = deque([(x, y) for x in range(width) for y in (0, height-1)]
+                 + [(x, y) for y in range(height) for x in (0, width-1)])
+    while edge:
+        x, y = edge.popleft()
+        value = pixels[x, y]
+        if value[3] == 0 or max(abs(a-b) for a, b in zip(value[:3], background)) > 4:
+            continue
+        pixels[x, y] = (*value[:3], 0)
+        edge.extend((nx, ny) for nx, ny in ((x-1,y), (x+1,y), (x,y-1), (x,y+1))
+                    if 0 <= nx < width and 0 <= ny < height)
+    image.save(path, optimize=True)
+
+
+def render_reference(browser_path):
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=browser_path)
+        page = browser.new_page(viewport={"width": 1040, "height": 3200}, device_scale_factor=2)
+        page.goto((ROOT / "source/preview/index.html").as_uri())
+        page.evaluate("document.fonts.ready")
+        for index, heading in enumerate(page.locator("h2").all()):
+            heading.screenshot(path=ROOT / f"headings/heading-{index}.png")
+        for index, icon in enumerate(page.locator(".sprite").all()):
+            icon.screenshot(path=ROOT / f"icons/icon-{index}.png")
+        page.locator(".timeline").screenshot(path=ROOT / "timeline.png")
+        browser.close()
 
 
 def asset(name, width, height, layers, source=None):
@@ -70,12 +106,14 @@ def hero():
 
 def main():
     hero()
-    for i, start in enumerate((357, 368, 308, 380, 414, 290)):
+    header_traces = zip((357, 368, 308, 380, 414, 290),
+                        (908, 910, 913, 912, 907, 908), (20, 20, 20, 21, 21, 21))
+    for i, (start, terminal, center) in enumerate(header_traces):
         name = f"headings/heading-{i}"
         height = Image.open(ROOT / f"{name}.png").height / 2
         asset(name, 938, height,
-              signal(f"M{start} 19H{823}l11-10h65l11 10h21", 8 + i * .55, i * .65)
-              + light(932, 19, 2 + i * .7, 8 + i * .55))
+              signal(f"M{start} {center}H{terminal-112}l11-10h65l11 10h25", 8 + i * .55, i * .65)
+              + light(terminal, center, 2 + i * .7, 8 + i * .55))
     flow = "".join(light(x, 26, i * 1.12, 11, "#78edbd", 8)
                    for i, x in enumerate((62, 226, 389, 548, 713, 875)))
     flow += "".join(signal(f"M{x} 20h27l9 9h30", 11, .85+i*1.12)
@@ -94,6 +132,7 @@ def main():
           + light(8, 86, 2.1, 11) + light(8, 158, 3.1, 11))
     for i in range(9):
         relative = f"icons/icon-{i}"
+        clear_sprite_background(ROOT / f"{relative}.png")
         width, height = Image.open(ROOT / f"{relative}.png").size
         effect = light(width*.56, height*.57, .7+i*.56, 8+i*.4, radius=2.4)
         if i == 0:
@@ -117,4 +156,10 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--render-reference", action="store_true")
+    parser.add_argument("--browser", help="Optional Chromium or Edge executable for Playwright")
+    options = parser.parse_args()
+    if options.render_reference:
+        render_reference(options.browser)
     main()
